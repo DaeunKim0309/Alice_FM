@@ -1,0 +1,14 @@
+# Versions of the environment the earlier ALICE runs used (2026-12-22, RTX PRO 6000, CUDA 13.0).
+# torch must match the machine's CUDA driver; install it first, then mamba-ssm / causal-conv1d built for it.
+# Python 3.10
+torch==2.10.0           # pip install torch --index-url https://download.pytorch.org/whl/cu130 (or cu12x for the driver)
+triton==3.6.0           # comes with torch
+mamba-ssm==2.3.2.post1  # pip install mamba-ssm --no-build-isolation
+causal-conv1d==1.7.0    # pip install causal-conv1d --no-build-isolation (optional but faster)
+einops==0.8.2
+numpy==1.26.4
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib              # report plots
+uproot==5.7.8           # reading the ALICE ROOT files (may live in a separate env, PYTHON_ROOT)
+awkward==2.15.1

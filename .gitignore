@@ -1,0 +1,7 @@
+config.sh
+third_party/
+src/build/
+__pycache__/
+*.pyc
+*.tmp.npz
+*.tmp.json

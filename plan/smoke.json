@@ -1,0 +1,57 @@
+{
+ "description": "Smoke test of the whole chain on the small dataset (alice_mini): LR sweep (M3), pretraining at three data sizes, adapter, ALICE comparison, report. M5 trains with the real TOKENS batch, so a GPU that is too small fails here. Minutes per job; the numbers mean nothing.",
+ "models": {
+  "M3": {
+   "d": 256,
+   "d_state": 16,
+   "params_encoder": "4.9M",
+   "lr_grid": [
+    0.0003,
+    0.0006
+   ]
+  },
+  "M5": {
+   "d": 1024,
+   "d_state": 64,
+   "params_encoder": "77.6M",
+   "lr_grid": [
+    0.00014
+   ]
+  }
+ },
+ "pretrain_events": [
+  500,
+  1500,
+  "all"
+ ],
+ "budget": {
+  "events_seen": "1 x all"
+ },
+ "val_every_events": 1000,
+ "max_epoch_checkpoints": 2,
+ "lr_sweep": {
+  "pretrain_events": 500,
+  "epochs": 1
+ },
+ "adapter": {
+  "adapter_events": 600,
+  "epochs": 2,
+  "prototypes": 300,
+  "peak_lr": 0.0003,
+  "ground_truth": "mc17"
+ },
+ "eval": {
+  "test_events": 100
+ },
+ "estimate_pro6000_hours": {
+  "pretrain_per_100k_events": {
+   "M3": 0.38,
+   "M5": 1.32
+  },
+  "adapter": {
+   "M3": 0.05,
+   "M5": 0.1
+  },
+  "eval": 0.02
+ }
+}

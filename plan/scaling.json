@@ -1,0 +1,23 @@
+{
+ "description": "Pretraining scaling grid (decided 2026-12-28): model size x pretraining data at a fixed training budget, every encoder followed by the same tracking adapter and the comparison with ALICE reco on the test split.",
+ "models": {
+  "M3": {"d": 256, "d_state": 16, "params_encoder": "4.9M", "lr_grid": [1.5e-4, 3e-4, 6e-4]},
+  "M4": {"d": 512, "d_state": 32, "params_encoder": "19.5M", "lr_grid": [1e-4, 2e-4, 4e-4]},
+  "M5": {"d": 1024, "d_state": 64, "params_encoder": "77.6M", "lr_grid": [7e-5, 1.4e-4, 2.8e-4]}
+ },
+ "pretrain_events": [48000, 192000, "all"],
+ "budget": {"events_seen": "4 x all",
+            "note": "every cell sees the same number of events: epochs = round(budget / pretrain_events), e.g. 557k x 4, 192k x 12, 48k x 46"},
+ "val_every_events": 192000,
+ "max_epoch_checkpoints": 8,
+ "lr_sweep": {"pretrain_events": 192000, "epochs": 1,
+              "rule": "per model, the peak LR with the lowest validation Chamfer distance after one cosine epoch on the first 192k events"},
+ "adapter": {"adapter_events": 32000, "epochs": 8, "prototypes": 300, "peak_lr": 3e-4, "ground_truth": "mc17 (all MC particles with >= 17 hits)"},
+ "eval": {"test_events": null},
+ "estimate_pro6000_hours": {
+  "pretrain_per_100k_events": {"M3": 0.38, "M4": 0.63, "M5": 1.32},
+  "adapter": {"M3": 2.2, "M4": 2.9, "M5": 6.0},
+  "eval": 0.6,
+  "note": "single RTX PRO 6000 (Blackwell) at 128k tokens; used only to order the queue (longest chains first)"
+ }
+}

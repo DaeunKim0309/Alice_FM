@@ -1,0 +1,12 @@
+{
+ "source": "tpc_mae/runs/mamba2_h_th_fusion_48k_20261128/plan.json (sPHENIX H+TH fusion recipe)",
+ "cfg": {
+  "d": 256,
+  "depth": 12,
+  "K": 16,
+  "neighbors": 32,
+  "feature_values_only": true,
+  "seed": 0,
+  "precision": "bf16"
+ }
+}
